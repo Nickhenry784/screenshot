@@ -37,12 +37,14 @@ Open `http://localhost:8000` in browser. Opening `index.html` directly from file
 **Main files:**
 
 - `index.html` - UI structure with modals for settings, about, project management, translations, and language selection
-- `styles.css` - Dark theme styling, responsive layout with CSS Grid (3-column: left sidebar, canvas, right sidebar)
-- `app.js` - All application logic (~4400 lines)
-- `three-renderer.js` - Three.js 3D rendering for iPhone mockups (~1000 lines)
-- `language-utils.js` - Language detection, localized image management, and translation dialogs (~500 lines)
+- `frontend/styles/app.css` - Dark theme styling, responsive layout with CSS Grid (3-column: left sidebar, canvas, right sidebar)
+- `frontend/js/core/app.js` - Main browser application logic
+- `frontend/js/rendering/three-renderer.js` - Three.js 3D rendering for iPhone mockups
+- `frontend/js/utils/language-utils.js` - Language detection, localized image management, and translation dialogs
+- `frontend/js/features/magical-titles.js` - AI title generation helpers
+- `frontend/js/ai/llm.js` - LLM provider configuration used by translation/title features
 
-**Key patterns in app.js:**
+**Key patterns in `frontend/js/core/app.js`:**
 
 - `state` object at top holds all application state (screenshots, settings, text, background config)
 - `updateCanvas()` is the main render function - call after any state change
@@ -57,7 +59,7 @@ Open `http://localhost:8000` in browser. Opening `index.html` directly from file
 3. `drawText()` - headline and subheadline with multi-language support
 4. `drawNoise()` - optional noise texture overlay
 
-**3D rendering (in three-renderer.js):**
+**3D rendering (in `frontend/js/rendering/three-renderer.js`):**
 - Uses Three.js with GLTFLoader for iPhone 15 Pro Max model
 - `initThreeJS()` - initializes scene, camera, renderer, and lights
 - `loadPhoneModel()` - loads the 3D iPhone model from `models/iphone-15-pro-max.glb`
@@ -70,7 +72,7 @@ Open `http://localhost:8000` in browser. Opening `index.html` directly from file
 - `getTextSettings()` returns either global or per-screenshot text depending on toggle state
 - AI translation calls Claude/OpenAI/Google API directly from browser (requires API key in settings)
 
-**Localized screenshots (in language-utils.js):**
+**Localized screenshots (in `frontend/js/utils/language-utils.js`):**
 - Each screenshot has `localizedImages` object keyed by language code (e.g., `{ 'en': {...}, 'de': {...} }`)
 - `detectLanguageFromFilename()` - parses suffixes like `_de`, `-fr`, `_pt-br` from filenames
 - `getScreenshotImage(screenshot)` - returns image for current language with fallback chain
@@ -87,7 +89,7 @@ Open `http://localhost:8000` in browser. Opening `index.html` directly from file
 
 ## Key Functions
 
-**Project & Screenshots (app.js):**
+**Project & Screenshots (`frontend/js/core/app.js`):**
 - `createProject()` / `deleteProject()` / `switchProject()` - async, must await and call `updateProjectSelector()` after
 - `handleFiles()` - processes uploaded images, detects language, shows duplicate dialog if needed
 - `createNewScreenshot()` - creates screenshot entry with localized image support
@@ -97,7 +99,7 @@ Open `http://localhost:8000` in browser. Opening `index.html` directly from file
 - `slideToScreenshot()` - animates carousel transition between screenshots
 - `updateSidePreviews()` - renders adjacent screenshots in side preview canvases
 
-**Language Utils (language-utils.js):**
+**Language Utils (`frontend/js/utils/language-utils.js`):**
 - `detectLanguageFromFilename()` - extracts language code from filename suffixes
 - `getBaseFilename()` - strips language suffix and extension for matching
 - `findScreenshotByBaseFilename()` - finds existing screenshot with same base name

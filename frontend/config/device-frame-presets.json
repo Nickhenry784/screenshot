@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "presets": [
+    {
+      "framePresetId": "none",
+      "label": "No Device Frame",
+      "src": null,
+      "thumbStyle": "none"
+    },
+    {
+      "framePresetId": "iphone15pro180",
+      "label": "iPhone 15 Pro",
+      "src": "img/iphone15pro180.png",
+      "thumbSrc": "img/iphone15pro180.png",
+      "autoDetectScreenRect": false,
+      "screenRect": {
+        "x": 0.041,
+        "y": 0.011,
+        "width": 0.918,
+        "height": 0.977,
+        "radius": 0.083
+      }
+    }
+  ],
+  "templates": [
+    {
+      "framePresetId": "your-device-front",
+      "label": "Your Device Front",
+      "src": "img/your-device-front.png",
+      "thumbSrc": "img/your-device-front.png",
+      "autoDetectScreenRect": false,
+      "screenRect": {
+        "x": 0.1,
+        "y": 0.1,
+        "width": 0.4,
+        "height": 0.9,
+        "radius": 0.1
+      },
+      "notes": [
+        "Dung cho frame thang hoac gan nhu thang.",
+        "Tinh chinh screenRect bang toa do chuan hoa tu 0 den 1."
+      ]
+    },
+    {
+      "framePresetId": "your-device-tilted-left",
+      "label": "Your Device Tilted Left",
+      "src": "img/your-device-tilted-left-base.png",
+      "overlaySrc": "img/your-device-tilted-left-overlay.png",
+      "maskSrc": "img/your-device-tilted-left-mask.png",
+      "renderMode": "screenQuad",
+      "screenQuad": [
+        { "x": 0.29, "y": 0.1 },
+        { "x": 0.81, "y": 0.16 },
+        { "x": 0.74, "y": 0.92 },
+        { "x": 0.21, "y": 0.86 }
+      ],
+      "notes": [
+        "Mau tham khao cho frame nghieng.",
+        "screenQuad la 4 diem TL, TR, BR, BL theo toa do chuan hoa.",
+        "maskSrc va overlaySrc se huu ich khi ban them warp/mask render sau nay."
+      ]
+    }
+  ],
+  "calibrationGuide": [
+    "Them preset moi vao mang presets de no xuat hien trong UI.",
+    "Canh screenRect hoac screenQuad theo toa do chuan hoa tu 0 den 1.",
+    "Neu ban muon tach rieng overlay/mask, giu src cho anh goc va them overlaySrc/maskSrc."
+  ]
+}

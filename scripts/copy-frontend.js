@@ -4,7 +4,7 @@ const path = require('path');
 const src = process.cwd();
 const dest = path.join(src, 'frontend-dist');
 const exclude = new Set([
-    'src-tauri', 'node_modules', '.git', 'dist', '.github',
+    'node_modules', '.git', 'dist', '.github',
     '.claude', 'frontend-dist', 'scripts', '.DS_Store'
 ]);
 
