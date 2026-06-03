@@ -177,6 +177,20 @@ Your API key is stored locally in your browser and only sent to the respective A
 - Claude/OpenAI/Google APIs for translations
 - Docker + nginx for containerized deployment
 
+## Frontend Structure
+
+The frontend is now grouped under `frontend/` so the browser app is easier to manage without introducing a build step:
+
+- `frontend/js/core/app.js` - main application state, IndexedDB persistence, UI wiring, canvas rendering
+- `frontend/js/rendering/three-renderer.js` - Three.js device rendering
+- `frontend/js/utils/language-utils.js` - localized screenshot and language helpers
+- `frontend/js/features/magical-titles.js` - AI headline/title helpers
+- `frontend/js/ai/llm.js` - provider and model configuration
+- `frontend/js/ui/lucide-icons.js` - inline icon definitions/helpers
+- `frontend/styles/app.css` - application styling
+
+The entry HTML remains at the repo root as `index.html`, and static assets remain in `img/` and `models/`.
+
 ## Apps Using This Project
 
 Built something with this tool? Add your app to the list by submitting a pull request!
@@ -205,3 +219,4 @@ MIT License - feel free to use, modify, and distribute.
 ## Author
 
 Proudly vibe coded by [Stefan](https://github.com/BlackMac) at [YuzuHub](https://yuzuhub.com/en) — building smart AI products from Düsseldorf, Germany.
+# screenshot
